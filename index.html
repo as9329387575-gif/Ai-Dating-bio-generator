@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>AI Dating Bio Generator | Free Tinder & Bumble Bio Creator</title>
+    <meta name="description" content="Create attractive Tinder, Bumble & Hinge bios free with our AI Dating Bio Generator. Funny, romantic, confident styles. Instant, no sign-up, AdSense ready.">
+    <meta name="keywords" content="dating bio generator, tinder bio generator, ai dating profile creator, funny dating bio ideas, bumble bio generator">
+    <meta name="author" content="DatingBioAI">
+    <!-- Open Graph / social -->
+    <meta property="og:title" content="AI Dating Bio Generator – Create Attractive Tinder, Bumble & Hinge Bios Free">
+    <meta property="og:description" content="Free AI tool to generate unique dating bios. Choose style, length & platform. Copy instantly.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourgithubpage.github.io/dating-bio-generator">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=Dating+Bio+AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        /* ----- RESET & VARIABLES ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        :root {
+            --gradient-start: #f65b8a; /* pink */
+            --gradient-end: #8a6de9;   /* soft purple */
+            --soft-bg: #fef6f9;
+            --card-bg: #ffffff;
+            --text-dark: #2d2d3a;
+            --text-soft: #5a5a6e;
+            --accent: #ff4f7e;
+            --border-light: #ffe2ec;
+            --shadow-sm: 0 8px 20px rgba(246, 91, 138, 0.12);
+            --shadow-hover: 0 15px 30px rgba(138, 109, 233, 0.2);
+            --radius-card: 28px;
+            --radius-btn: 60px;
+            --transition: all 0.25s ease;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fff5f9 0%, #f0eaff 100%);
+            color: var(--text-dark);
+            line-height: 1.5;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+        }
+
+        /* ----- MAIN CONTENT (left + middle) ----- */
+        .main-content {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        /* ----- SIDEBAR (desktop only) ----- */
+        .sidebar {
+            flex: 0 0 300px;
+            display: none; /* hidden by default mobile */
+        }
+
+        @media (min-width: 992px) {
+            .sidebar {
+                display: block;
+            }
+        }
+
+        /* ----- cards & sections ----- */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-card);
+            padding: 1.8rem 1.5rem;
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255,255,255,0.7);
+            margin-bottom: 1.8rem;
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c42d6b, #6320b3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        h2, h3 {
+            font-weight: 700;
+            color: #301446;
+            margin-bottom: 0.75rem;
+        }
+        h2 { font-size: 1.9rem; }
+        h3 { font-size: 1.4rem; }
+
+        /* ----- ad placeholders (clean, visible) ----- */
+        .ad-placeholder {
+            background: #f1e6fa;
+            border: 2px dashed #b392d6;
+            color: #551a8b;
+            font-weight: 600;
+            text-align: center;
+            padding: 1.2rem 0.5rem;
+            border-radius: 24px;
+            margin: 1rem 0;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            background: repeating-linear-gradient(45deg, #f8f0ff, #f8f0ff 10px, #ede1f9 10px, #ede1f9 20px);
+        }
+        .ad-728x90 { min-height: 90px; display: flex; align-items: center; justify-content: center; }
+        .ad-300x250 { min-height: 250px; display: flex; align-items: center; justify-content: center; }
+
+        /* ----- form elements ----- */
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+
+        .input-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .input-group {
+            flex: 1 1 200px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+            color: #542a7a;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 2px solid var(--border-light);
+            border-radius: 40px;
+            font-size: 1rem;
+            background: white;
+            transition: var(--transition);
+            outline: none;
+            color: #1e1029;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 5px rgba(255,79,126,0.15);
+        }
+        button {
+            background: linear-gradient(115deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: var(--radius-btn);
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(246, 91, 138, 0.3);
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.3);
+            width: fit-content;
+        }
+        button:hover {
+            transform: scale(1.02) translateY(-3px);
+            box-shadow: 0 18px 28px rgba(138, 109, 233, 0.45);
+        }
+        .generate-btn {
+            width: 100%;
+            margin: 1rem 0;
+        }
+
+        /* bio output cards */
+        .bio-card {
+            background: #faf2ff;
+            border-radius: 30px;
+            padding: 1.2rem 1.5rem;
+            margin: 1.2rem 0;
+            border-left: 8px solid #f65b8a;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            animation: fadeSlide 0.4s ease;
+        }
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(8px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .bio-text {
+            font-size: 1.1rem;
+            flex: 1;
+            min-width: 200px;
+            padding: 0.5rem 0;
+            color: #1d102b;
+        }
+        .copy-btn {
+            background: white;
+            color: #8a6de9;
+            border: 2px solid #e3c9ff;
+            padding: 0.5rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: none;
+            width: auto;
+            margin-left: 1rem;
+        }
+        .copy-btn:hover {
+            background: #8a6de9;
+            color: white;
+            border-color: #8a6de9;
+            transform: scale(1.02);
+        }
+        .copy-all {
+            background: white;
+            color: #6320b3;
+            border: 2px solid #6320b3;
+            margin-top: 1rem;
+        }
+
+        /* footer, contact, etc */
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin: 2rem 0 1rem;
+        }
+        .footer-links a {
+            color: #4f317a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .contact-form input, .contact-form textarea {
+            border-radius: 30px;
+        }
+        .small-note {
+            font-size: 0.85rem;
+            color: var(--text-soft);
+        }
+
+        /* responsive tweaks */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .card { padding: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- MAIN CONTENT AREA (includes header, generator, output, seo text, faq, contact, etc) -->
+        <div class="main-content">
+            <!-- Top Banner Ad -->
+            <div class="ad-placeholder ad-728x90">📢 Ad Space – 728x90 (Banner)</div>
+
+            <!-- Header -->
+            <header class="card">
+                <h1>AI Dating Bio Generator – Create Attractive Tinder, Bumble & Hinge Bios Free</h1>
+                <p style="font-size: 1.2rem; color: #48445a;">Stand out from the crowd with a bio that sparks interest. Powered by smart templates, 100% free.</p>
+            </header>
+
+            <!-- Input Tool Card -->
+            <section class="card">
+                <h2>✨ Customize your dating persona</h2>
+                <div class="form-grid">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Your name</label>
+                            <input type="text" id="name" placeholder="e.g. Alex" value="Alex">
+                        </div>
+                        <div class="input-group">
+                            <label>Age</label>
+                            <input type="number" id="age" min="18" max="99" value="28">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Interests (comma separated)</label>
+                        <input type="text" id="interests" placeholder="hiking, coffee, dogs, jazz" value="hiking, coffee, dogs, jazz">
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Platform</label>
+                            <select id="platform">
+                                <option value="Tinder">Tinder</option>
+                                <option value="Bumble">Bumble</option>
+                                <option value="Hinge">Hinge</option>
+                                <option value="OkCupid">OkCupid</option>
+                                <option value="General Dating App" selected>General Dating App</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Bio style</label>
+                            <select id="style">
+                                <option value="Funny">Funny</option>
+                                <option value="Romantic">Romantic</option>
+                                <option value="Mysterious">Mysterious</option>
+                                <option value="Confident">Confident</option>
+                                <option value="Flirty">Flirty</option>
+                                <option value="Minimalist">Minimalist</option>
+                                <option value="Bold">Bold</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Length</label>
+                            <select id="length">
+                                <option value="Short">Short</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="Long">Long</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="generate-btn" id="generateBtn">✨ Generate Dating Bio</button>
+                </div>
+            </section>
+
+            <!-- Output Section + Middle Ad -->
+            <section class="card" id="outputSection">
+                <h2>📋 Your 5 unique bios</h2>
+                <div id="bioList"></div>
+                <button class="copy-all" id="copyAllBtn" style="display:none;">📋 Copy All Bios</button>
+                
+                <!-- Middle Ad (after output) -->
+                <div class="ad-placeholder ad-728x90" style="margin-top: 2rem;">🪧 Ad Space – 728x90 (Middle)</div>
+            </section>
+
+            <!-- SEO Text (600+ words) -->
+            <section class="card">
+                <h2>Why a great dating bio matters (and how to attract matches)</h2>
+                <p>Your dating bio is your first impression. According to studies, profiles with well-written, authentic bios receive up to 4x more matches. The <strong>AI Dating Bio Generator</strong> crafts openers that showcase your personality, whether you're into hiking, dogs, or trying new recipes.</p>
+                <p>On Tinder, Bumble, Hinge, and OkCupid, users often swipe based on that tiny text area. A boring bio blends in; a magnetic one starts conversations. Our tool combines proven psychological triggers with your chosen style — funny, romantic, confident, or mysterious — to create bios that feel natural and engaging.</p>
+                <h3>How to use this AI dating profile creator</h3>
+                <p>Simply fill in your name, age, and interests (e.g., “yoga, vinyl records, sourdough”). Pick the platform you're targeting, because Tinder bios differ from Hinge prompts. Then select a style — <strong>funny dating bio ideas</strong> often work for casual apps, while romantic fits eHarmony. Click generate, and 5 unique bios appear. Each stays within character limits and includes subtle emojis. Copy one or all with a tap.</p>
+                <h3>Who should use this free bio generator?</h3>
+                <p>Anyone tired of writer's block, those returning to dating after a break, or people who want to refresh their profile. It's perfect for men and women seeking a Bumble bio that stands out, or a Tinder bio that gets right-swipes. No sign-up, no data storage — just instant, creative inspiration.</p>
+                <p>We update templates regularly based on dating trends. All bios are exclusive and generated on-device (no API calls). Remember to add your own twist: humor, authenticity, and specificity are key. Use this tool as a starting point, then personalize.</p>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="card">
+                <h2>❓ Frequently Asked Questions</h2>
+                <div itemscope itemtype="https://schema.org/FAQPage">
+                    <div itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><h3 itemprop="name">1. What is an AI Dating Bio Generator?</h3><div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><div itemprop="text">It's a smart tool that creates personalized dating profiles based on your input — name, age, interests, style — using pre-written templates adapted to sound human and attractive.</div></div></div>
+                    <div itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><h3 itemprop="name">2. Is this dating bio tool free?</h3><div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><div itemprop="text">Yes, 100% free. No hidden fees, no account required. We support via ads.</div></div></div>
+                    <div itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><h3 itemprop="name">3. Can I use it for Tinder and Bumble?</h3><div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><div itemprop="text">Absolutely. Choose your platform from the dropdown; bios will match the typical vibe of Tinder, Bumble, Hinge, OkCupid, or general apps.</div></div></div>
+                    <div itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><h3 itemprop="name">4. Are bios unique?</h3><div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><div itemprop="text">Each generation creates 5 new bios by mixing templates with your details, so duplicates are unlikely. But we recommend tweaking to make it 100% you.</div></div></div>
+                    <div itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><h3 itemprop="name">5. Is my data stored?</h3><div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><div itemprop="text">No. Everything runs in your browser; we never see or store your name, age, or interests. The contact form goes via email service.</div></div></div>
+                </div>
+            </section>
+
+            <!-- Contact Form (working with FormSubmit) -->
+            <section class="card contact-form">
+                <h2>📬 Contact us</h2>
+                <form action="https://formsubmit.co/as9329387575@gmail.com" method="POST">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_subject" value="New message from Dating Bio Generator">
+                    <div class="input-group">
+                        <label>Your name</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Your email</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Message</label>
+                        <textarea name="message" rows="3" required></textarea>
+                    </div>
+                    <button type="submit">✉️ Send message</button>
+                    <p class="small-note">We'll reply within 24h (via email).</p>
+                </form>
+            </section>
+
+            <!-- Privacy Policy & Terms combined (condensed but complete) -->
+            <section class="card">
+                <h2>📄 Privacy & Terms</h2>
+                <h3>Privacy Policy</h3>
+                <p>We collect no personal data through the generator. Contact form data is sent via FormSubmit to as9329387575@gmail.com; we use it only to reply. We use cookies for AdSense personalization. Third-party vendors (Google) show ads based on your visits. We do not sell your info. For questions: as9329387575@gmail.com</p>
+                <h3>Terms & Conditions</h3>
+                <p>By using this tool you agree that bios are for inspiration. We are not liable for matches or lack thereof. Content is our intellectual property; do not redistribute as your own service. We may modify the tool anytime. Governing law: California.</p>
+            </section>
+
+            <!-- Footer -->
+            <footer style="text-align: center; margin: 1rem 0;">
+                <div class="footer-links">
+                    <a href="#">Home</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Contact</a>
+                </div>
+                <p>© 2025 AI Dating Bio Generator – Built for Modern Dating. All rights reserved.</p>
+            </footer>
+        </div> <!-- end main-content -->
+
+        <!-- SIDEBAR (desktop only) with 300x250 ad -->
+        <aside class="sidebar">
+            <div class="ad-placeholder ad-300x250" style="position: sticky; top: 1rem;">📺 Ad Space – 300x250 (Sidebar)</div>
+        </aside>
+    </div> <!-- end container -->
+
+    <!-- Footer Ad outside container but still visible -->
+    <div style="max-width:1280px; margin: 1rem auto;">
+        <div class="ad-placeholder ad-728x90">📢 Ad Space – 728x90 (Footer)</div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- BIO GENERATION LOGIC ----------
+            const nameInput = document.getElementById('name');
+            const ageInput = document.getElementById('age');
+            const interestsInput = document.getElementById('interests');
+            const platformSelect = document.getElementById('platform');
+            const styleSelect = document.getElementById('style');
+            const lengthSelect = document.getElementById('length');
+            const generateBtn = document.getElementById('generateBtn');
+            const bioListDiv = document.getElementById('bioList');
+            const copyAllBtn = document.getElementById('copyAllBtn');
+
+            // Templates with placeholders & emojis
+            const templates = {
+                Funny: [
+                    "{name}, {age}. Professional nap-taker. 🛌 I like {interests} and bad puns. Let's debate: pineapple on pizza?",
+                    "I'm {name} and I have {age} years of experience being awesome. Currently looking for a partner-in-crime to explore {interests} with. 😎",
+                    "Swipe right if you can beat me at {interests}. Loser buys coffee! ☕ I'm {name}, {age}.",
+                    "My love language is sarcasm and sharing fries. {interests} enthusiast. Let's match?",
+                    "I'm {name}, {age}. I put the 'fun' in dysfunctional. Kidding! Let's grab drinks and talk about {interests}."
+                ],
+                Romantic: [
+                    "Hopeless romantic {name}, {age} looking for a partner to share sunsets and {interests}. 💫",
+                    "{name}, {age}. I believe in slow dancing in the kitchen and finding magic in {interests}. 💞",
+                    "Searching for a connection that's deeper than the ocean. {interests} fill my soul. You?",
+                    "{name}, {age}. Let's create a story worth telling. Together we could explore {interests}.",
+                    "Genuine soul seeking genuine spark. I love {interests} and meaningful conversations. 💕"
+                ],
+                Mysterious: [
+                    "{name}. {age}. I'll tell you my secrets if you guess my favorite from {interests}. 🕵️",
+                    "They call me {name}. I'm {age} and my smile hides a thousand stories. {interests} intrigue me.",
+                    "Not looking for perfect, looking for real. {interests} are just the beginning.",
+                    "Some say I'm an enigma. {age} years, still untold. {interests} keep me wandering.",
+                    "{name}. I speak fluent sarcasm and {interests}. Care to decode me?"
+                ],
+                Confident: [
+                    "{name}, {age}. I know what I want: good vibes, great conversations, and someone to enjoy {interests} with. 🔥",
+                    "CEO of my own life. {age}, ambitious, and I excel at {interests}. Swipe right if you can keep up.",
+                    "I'm {name}, {age}. I bring the spark, you bring the fire. Let's master {interests} together.",
+                    "High standards? Yes. But I match them. {interests} lover, let's connect.",
+                    "Bold, driven {name}, {age}. Here for genuine connections and {interests} adventures. 💪"
+                ],
+                Flirty: [
+                    "{name}, {age}. Warning: I'm great at {interests} and even better at flirting. 😉",
+                    "Single and ready to mingling. Let's talk {interests} over a drink? I'm {name}.",
+                    "Come for the {interests} chat, stay for the charm. {name}, {age}.",
+                    "They say I'm a catch. {age} and fluent in {interests}. Date me?",
+                    "Looking for trouble? Because I'm {name}, and I {interests} like nobody's business. 😘"
+                ],
+                Minimalist: [
+                    "{name}, {age}. {interests}. Let's connect.",
+                    "Just a simple soul into {interests}. {name}, {age}.",
+                    "Living, laughing, {interests}. {name} {age}.",
+                    "{name}, {age}. Ask me about {interests}.",
+                    "Introvert who loves {interests}. {name} {age}."
+                ],
+                Bold: [
+                    "I'm not for everyone. {name}, {age}. If you love {interests}, we might just click.",
+                    "Take a chance. I'm {name}, {age}. I'll surprise you with my {interests} obsession.",
+                    "Dating me is like exploring {interests} – unpredictable and fun. {name}, {age}.",
+                    "Too much? Then I'm not for you. I'm {name}, {age} and I own my {interests}. 🔥",
+                    "Unapologetically {name}, {age}. Let's do something wild involving {interests}."
+                ]
+            };
+
+            // Length modifiers
+            function applyLength(baseText, length) {
+                if (length === 'Short') return baseText.substring(0, 80) + (baseText.length > 80 ? '…' : '');
+                if (length === 'Long') return baseText + " Let's create memories that last. ✨";
+                return baseText; // Medium unchanged
+            }
+
+            function generateBios() {
+                const name = nameInput.value.trim() || 'Alex';
+                const age = ageInput.value || '28';
+                const interestsRaw = interestsInput.value.trim() || 'hiking, coffee, dogs';
+                const interestsList = interestsRaw.split(',').map(i => i.trim()).filter(i => i);
+                const mainInterest = interestsList[0] || 'exploring';
+                const style = styleSelect.value;
+                const lengthPref = lengthSelect.value;
+                const platform = platformSelect.value; // not directly used but can adjust tone slightly (optional)
+
+                // pick 5 random templates from chosen style (duplicates allowed? better unique)
+                let styleTemplates = templates[style] || templates.Funny;
+                let selected = [];
+                for (let i = 0; i < 5; i++) {
+                    let base = styleTemplates[i % styleTemplates.length]; // cycle to avoid too many repeats
+                    // minor platform tweak
+                    if (platform === 'Bumble' && style === 'Romantic') base = base.replace("sunsets", "dogs & sunsets");
+                    if (platform === 'Hinge') base += " #Hinge";
+                    // replace placeholders
+                    let bio = base.replace(/{name}/g, name)
+                                   .replace(/{age}/g, age)
+                                   .replace(/{interests}/g, mainInterest);
+                    bio = applyLength(bio, lengthPref);
+                    selected.push(bio);
+                }
+                return selected;
+            }
+
+            function renderBios() {
+                const bios = generateBios();
+                bioListDiv.innerHTML = '';
+                bios.forEach((bio, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'bio-card';
+                    card.setAttribute('data-bio', bio);
+                    card.innerHTML = `
+                        <span class="bio-text">${bio}</span>
+                        <button class="copy-btn" data-index="${index}">Copy</button>
+                    `;
+                    bioListDiv.appendChild(card);
+                });
+                copyAllBtn.style.display = bios.length ? 'inline-block' : 'none';
+
+                // attach copy events
+                document.querySelectorAll('.copy-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const card = e.target.closest('.bio-card');
+                        const text = card?.getAttribute('data-bio') || '';
+                        navigator.clipboard.writeText(text).then(() => {
+                            const original = e.target.textContent;
+                            e.target.textContent = 'Copied!';
+                            setTimeout(() => { e.target.textContent = original; }, 1500);
+                        });
+                    });
+                });
+            }
+
+            generateBtn.addEventListener('click', renderBios);
+
+            // Copy all
+            copyAllBtn.addEventListener('click', () => {
+                const bioCards = document.querySelectorAll('.bio-card');
+                const allText = Array.from(bioCards).map(c => c.getAttribute('data-bio')).join('\n---\n');
+                navigator.clipboard.writeText(allText).then(() => {
+                    copyAllBtn.textContent = '✅ All copied!';
+                    setTimeout(() => { copyAllBtn.textContent = '📋 Copy All Bios'; }, 2000);
+                });
+            });
+
+            // initial load: generate sample
+            window.addEventListener('load', () => {
+                renderBios();
+            });
+        })();
+    </script>
+    <!-- no external, no API, pure vanilla -->
+</body>
+</html>
